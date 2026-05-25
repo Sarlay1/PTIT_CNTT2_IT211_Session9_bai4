@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+
+    <!-- ========================= -->
+    <!-- FORMAT LOG -->
+    <!-- ========================= -->
+
+    <property
+            name="LOG_PATTERN"
+            value="%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    />
+
+    <!-- ================================================= -->
+    <!-- DEV PROFILE -->
+    <!-- ================================================= -->
+
+    <springProfile name="dev">
+
+        <appender
+                name="CONSOLE"
+                class="ch.qos.logback.core.ConsoleAppender">
+
+            <encoder>
+                <pattern>${LOG_PATTERN}</pattern>
+            </encoder>
+
+        </appender>
+
+        <root level="DEBUG">
+
+            <appender-ref ref="CONSOLE"/>
+
+        </root>
+
+    </springProfile>
+
+    <!-- ================================================= -->
+    <!-- PROD PROFILE -->
+    <!-- ================================================= -->
+
+    <springProfile name="prod">
+
+        <appender
+                name="FILE"
+                class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+            <!-- file hiện tại -->
+            <file>logs/app.log</file>
+
+            <!-- format -->
+            <encoder>
+                <pattern>${LOG_PATTERN}</pattern>
+            </encoder>
+
+            <!-- rotate -->
+            <rollingPolicy
+                    class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+                <!-- tên file archive -->
+                <fileNamePattern>
+                    logs/app-%d{yyyy-MM-dd}.%i.log.gz
+                </fileNamePattern>
+
+                <!-- mỗi file tối đa 10MB -->
+                <maxFileSize>10MB</maxFileSize>
+
+                <!-- giữ 30 ngày -->
+                <maxHistory>30</maxHistory>
+
+                <!-- tổng dung lượng -->
+                <totalSizeCap>1GB</totalSizeCap>
+
+            </rollingPolicy>
+
+        </appender>
+
+        <root level="INFO">
+
+            <appender-ref ref="FILE"/>
+
+        </root>
+
+    </springProfile>
+
+</configuration>
